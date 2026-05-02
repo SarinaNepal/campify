@@ -23,5 +23,6 @@ urlpatterns = [
     path('api/',include('requirements.urls')),
     path('api/', include('proposals.urls')),
     path('api/', include('messaging.urls')),
+    path('api/', include('ratings.urls')),
 
 ]

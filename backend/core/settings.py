@@ -44,6 +44,7 @@ INSTALLED_APPS = [
     'requirements',
     'proposals',
     'messaging',
+    'ratings',
 
 ]
 
