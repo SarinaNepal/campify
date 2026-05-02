@@ -5,6 +5,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from account.permission import IsProvider, IsInstitution, IsEmailVerified
+from messaging.models import Thread
 from .models import Proposal, ProposalStatusLog
 from .permissions import IsProposalProvider, IsProposalRequirementOwner
 from .serializers import ProposalSerializer, ProposalStatusSerializer
@@ -58,10 +59,6 @@ class ProposalDetailView(generics.RetrieveUpdateAPIView):
 
 
 class ProposalStatusView(APIView):
-    """
-    Handles shortlist, accept, reject (institution)
-    and withdraw (provider).
-    """
 
     def get_object(self, pk):
         try:
@@ -74,7 +71,6 @@ class ProposalStatusView(APIView):
         proposal = self.get_object(pk)
         user = request.user
 
-        # permission check
         if new_status == 'withdrawn':
             if proposal.provider != user:
                 raise PermissionDenied('Only the provider can withdraw.')
@@ -100,6 +96,10 @@ class ProposalStatusView(APIView):
             note=serializer.validated_data.get('note', '')
         )
 
+        # auto-create thread when proposal is accepted
+        if new_status == 'accepted':
+            Thread.objects.get_or_create(proposal=proposal)
+
         return Response(ProposalSerializer(proposal).data)
 
     def post(self, request, pk, action):
@@ -108,4 +108,5 @@ class ProposalStatusView(APIView):
             return Response(
                 {'error': 'Invalid action.'},
                 status=status.HTTP_400_BAD_REQUEST)
-        return self._change_status(request, pk, action if action != 'shortlist' else 'shortlisted')
+        return self._change_status(
+            request, pk, action if action != 'shortlist' else 'shortlisted')
