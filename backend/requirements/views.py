@@ -9,10 +9,10 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 from django_filters.rest_framework import DjangoFilterBackend
 
-from apps.accounts.permissions import IsInstitution, IsEmailVerified
+from account.permission import IsInstitution, IsEmailVerified
 from .models import Requirement, RequirementFile, SkillTag
-from .permissions import IsRequirementOwner
-from .serializers import (
+from .permission import IsRequirementOwner
+from .serializer import (
     RequirementSerializer,
     RequirementStatusSerializer,
     RequirementFileSerializer,
