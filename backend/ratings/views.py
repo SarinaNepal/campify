@@ -12,7 +12,7 @@ from .serializers import RatingSerializer, RatingResponseSerializer
 
 class RatingCreateView(generics.CreateAPIView):
     serializer_class   = RatingSerializer
-    permission_classes = [IsEmailVerified, IsInstitution]
+    permission_classes = [ IsInstitution]
 
     def perform_create(self, serializer):
         serializer.save(reviewer=self.request.user)

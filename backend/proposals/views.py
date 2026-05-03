@@ -38,7 +38,7 @@ class ProposalDetailView(generics.RetrieveUpdateAPIView):
 
     def get_permissions(self):
         if self.request.method in ['PATCH', 'PUT']:
-            return [IsEmailVerified(), IsProvider(), IsProposalProvider()]
+            return [IsProvider(), IsProposalProvider()]
         return [IsAuthenticated()]
 
     def get_queryset(self):
