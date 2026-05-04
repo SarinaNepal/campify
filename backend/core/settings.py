@@ -168,6 +168,8 @@ STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 
 CORS_ALLOWED_ORIGINS = [
     'http://localhost:5173',
+    "https://campify-dusky.vercel.app",
+
 ]
 
 CORS_ALLOW_CREDENTIALS = True
