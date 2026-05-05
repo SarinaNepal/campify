@@ -29,6 +29,6 @@ class IsEmailVerified(BasePermission):
     def has_permission(self, request, view):
         return (
             request.user and
-            request.user.is_authenticated and
-            request.user.is_email_verified
+            request.user.is_authenticated
+            # request.user.is_email_verified
         )

@@ -173,3 +173,14 @@ CORS_ALLOWED_ORIGINS = [
 ]
 
 CORS_ALLOW_CREDENTIALS = True
+
+# """Email: sarina@gmail.com
+# Full name: sarina nepal
+# Phone: 9813245689
+# Role: provider
+# Password: password@123
+# Password (again): 
+# Superuser created successfully.
+# (syncboard-py3.12) sarina@Sarinas-MacBook-Air backend % 
+
+# """
