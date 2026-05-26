@@ -96,7 +96,6 @@ class ProposalStatusView(APIView):
             note=serializer.validated_data.get('note', '')
         )
 
-        # auto-create thread when proposal is accepted
         if new_status == 'accepted':
             Thread.objects.get_or_create(proposal=proposal)
 
@@ -108,5 +107,10 @@ class ProposalStatusView(APIView):
             return Response(
                 {'error': 'Invalid action.'},
                 status=status.HTTP_400_BAD_REQUEST)
-        return self._change_status(
-            request, pk, action if action != 'shortlist' else 'shortlisted')
+        action_map = {
+            'shortlist': 'shortlisted',
+            'accept': 'accepted',
+            'reject': 'rejected',
+            'withdraw': 'withdrawn',
+        }
+        return self._change_status(request, pk, action_map[action])
